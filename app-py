@@ -1,0 +1,37 @@
+import streamlit as st
+
+st.set_page_config(page_title="Mines IA 1win", page_icon="💎")
+
+st.title("💎 MINES IA 1WIN")
+st.subheader("Assistant d'analyse statistique")
+
+st.info("Analyse des probabilités du jeu Mines")
+
+st.write("Configure ton plateau :")
+
+cases = st.number_input(
+    "Nombre total de cases",
+    min_value=2,
+    max_value=100,
+    value=25
+)
+
+mines = st.number_input(
+    "Nombre de mines",
+    min_value=1,
+    max_value=99,
+    value=3
+)
+
+if mines >= cases:
+    st.error("Le nombre de mines doit être inférieur au nombre de cases.")
+else:
+    probabilite = (cases - mines) / cases * 100
+
+    st.metric(
+        "Probabilité théorique d'une case sûre",
+        f"{probabilite:.2f}%"
+    )
+
+    st.write("⚠️ Cette analyse statistique ne prédit pas "
+             "l'emplacement des mines et ne garantit aucun gain.")
